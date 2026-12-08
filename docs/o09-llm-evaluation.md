@@ -1,0 +1,11 @@
+# O09 — Historical BERTScore and evaluation eligibility
+
+The original notebook compared generated recommendations to the top retrieved passage, using BERTScore with distilbert-base-uncased. This is a descriptive similarity comparison to retrieval context, not an independent reference or factuality metric. A fluent contradiction or copied passage can receive high similarity; safe novel wording can score lower. No inference about clinical correctness or intervention effectiveness follows.
+
+The original notebook re-retrieved references by list position rather than saved generation-time evidence; missing or reordered results could cause misalignment. The corrected archive contract pairs by cluster ID and the exact saved top-ranked passage, validates evidence identity and rejects missing/duplicate records. The historical scorer model and reference approach are preserved as documentation and an input/aggregation contract. No actual BERTScore backend has been executed or verified, and no weights have been downloaded. Synthetic arrays only test count alignment and aggregation; fixture records labeled archived_real exercise the schema and are not authentic outputs. A declaration of archived_real alone cannot authenticate provenance.
+
+Current O08 results are mock-only. O09 validates alignment against the source profiles, counts mock, abstained and error states, writes exclusive JSON, and reports eligible_count=0 with null precision/recall/F1. Null means not evaluated, not zero performance. No mock text is scored as real output. Clinical validity is not assessed. An actual historical evaluation would require authenticated generation-time text/evidence, explicit local BERTScore model revision and dependency validation; the original outputs are not available in tracked notebooks. No new model, corpus, live API or research method is authorized.
+
+V2 independent relevance, support/entailment, applicability, coverage and robustness evaluations remain proposed methodology for review; citation identity checks alone cannot establish entailment. Five regression tests cover eligibility, alignment, states, historical pairing contract, synthetic aggregation and exclusive output, using existing source text and mock embedding. Run:
+
+    python -m unittest discover -s tests -p 'test_llm_evaluation.py'
