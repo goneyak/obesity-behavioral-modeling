@@ -172,7 +172,9 @@ def matrix(values, rows, dimension=None):
     return a
 
 
-def build_index(corpus, embedder, revision, output):
+def build_index(corpus, embedder, revision, output, *, mode="local_semantic"):
+    if mode not in ("local_semantic", "structural_fixture"):
+        raise ValueError("Invalid embedding mode")
     revision = require_revision(revision)
     output = Path(output)
     if output.exists():
@@ -182,7 +184,8 @@ def build_index(corpus, embedder, revision, output):
         raise ValueError("Empty corpus")
     vectors = matrix(embedder.encode([c["chunk"] for c in chunks], batch_size=64,
                                      normalize_embeddings=True), len(chunks))
-    manifest = {**corpus, "embedding_model": MODEL_ID, "embedding_revision": revision,
+    manifest = {**corpus, "embedding_model": MODEL_ID if mode == "local_semantic" else "hash-vector-fixture",
+                "embedding_mode": mode, "embedding_revision": revision,
                 "dimension": vectors.shape[1]}
     output.mkdir(parents=True, exist_ok=False)
     with (output / "vectors.npy").open("xb") as f:
@@ -193,14 +196,18 @@ def build_index(corpus, embedder, revision, output):
     return manifest, vectors
 
 
-def load_index(output, expected_corpus, revision):
+def load_index(output, expected_corpus, revision, *, mode="local_semantic"):
+    if mode not in ("local_semantic", "structural_fixture"):
+        raise ValueError("Invalid embedding mode")
     import io
     output = Path(output)
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     for key in ("schema_version", "window", "stride", "sources", "chunks"):
         if manifest.get(key) != expected_corpus.get(key):
             raise ValueError("Corpus or chunk manifest changed; rebuild into a new directory")
-    if manifest.get("embedding_model") != MODEL_ID or manifest.get("embedding_revision") != require_revision(revision):
+    expected_model = MODEL_ID if mode == "local_semantic" else "hash-vector-fixture"
+    if (manifest.get("embedding_model") != expected_model or manifest.get("embedding_mode") != mode
+            or manifest.get("embedding_revision") != require_revision(revision)):
         raise ValueError("Embedding model identity mismatch")
     raw = (output / "vectors.npy").read_bytes()
     if sha256(raw) != manifest.get("vectors_sha256"):
