@@ -5,6 +5,8 @@ on:
       - 'scripts/data_audit.py'
       - 'scripts/prediction_preprocessing.py'
       - 'scripts/prediction_audit.py'
+      - 'scripts/ml_evaluation.py'
+      - 'tests/test_ml_evaluation.py'
       - 'tests/test_prediction_audit.py'
       - 'tests/test_prediction_preprocessing.py'
       - 'code/1_preprocessing.ipynb'
@@ -17,6 +19,8 @@ on:
       - 'scripts/data_audit.py'
       - 'scripts/prediction_preprocessing.py'
       - 'scripts/prediction_audit.py'
+      - 'scripts/ml_evaluation.py'
+      - 'tests/test_ml_evaluation.py'
       - 'tests/test_prediction_audit.py'
       - 'tests/test_prediction_preprocessing.py'
       - 'code/1_preprocessing.ipynb'
@@ -39,3 +43,9 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_prediction_preprocessing.py'
       - run: python -m unittest discover -s tests -p 'test_prediction_audit.py'
       - run: python -m scripts.prediction_audit --output /tmp/obesity-prediction-model.json
+      - run: python -m unittest discover -s tests -p 'test_ml_evaluation.py'
+      - run: python -m scripts.ml_evaluation --output /tmp/obesity-o06-evaluation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obesity-o06-evaluation
+          path: /tmp/obesity-o06-evaluation.json
