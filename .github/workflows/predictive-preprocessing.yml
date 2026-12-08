@@ -1,0 +1,34 @@
+name: Obesity predictive preprocessing
+on:
+  pull_request:
+    paths:
+      - 'scripts/data_audit.py'
+      - 'scripts/prediction_preprocessing.py'
+      - 'tests/test_prediction_preprocessing.py'
+      - 'code/1_preprocessing.ipynb'
+      - 'code/3_prediction.ipynb'
+      - 'data/obesity.csv'
+      - '.github/workflows/predictive-preprocessing.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/data_audit.py'
+      - 'scripts/prediction_preprocessing.py'
+      - 'tests/test_prediction_preprocessing.py'
+      - 'code/1_preprocessing.ipynb'
+      - 'code/3_prediction.ipynb'
+      - 'data/obesity.csv'
+      - '.github/workflows/predictive-preprocessing.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==1.26.4 pandas==2.2.3 scikit-learn==1.5.2
+      - run: python -m unittest discover -s tests -p 'test_*.py'
