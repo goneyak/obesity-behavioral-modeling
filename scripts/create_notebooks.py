@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+# Historical notebook template; retained for audit only. Do not restore invalid preprocessing.
+raise SystemExit("Historical generator disabled; edit canonical notebooks directly. See docs/o03-preprocessing.md.")
+
 import json
 import os
 import uuid
