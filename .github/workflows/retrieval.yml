@@ -1,0 +1,39 @@
+name: Obesity retrieval integrity
+on:
+  pull_request:
+    paths:
+      - 'scripts/rag_retrieval.py'
+      - 'tests/test_rag_retrieval.py'
+      - 'code/4_rag_llm.ipynb'
+      - 'data/guidelines/**'
+      - '.github/workflows/retrieval.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/rag_retrieval.py'
+      - 'tests/test_rag_retrieval.py'
+      - 'code/4_rag_llm.ipynb'
+      - 'data/guidelines/**'
+      - '.github/workflows/retrieval.yml'
+permissions:
+  contents: read
+jobs:
+  retrieval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==1.26.4 nltk==3.9.1
+      - run: python -m unittest discover -s tests -p 'test_rag_retrieval.py'
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from nltk.tokenize import PunktSentenceTokenizer
+          from scripts.rag_retrieval import build_corpus
+          corpus = build_corpus(Path("data/guidelines"), PunktSentenceTokenizer().span_tokenize)
+          print("O07_CORPUS", json.dumps({"sources": corpus["sources"], "passages": len(corpus["chunks"]), "tokenizer": "untrained Punkt structural fixture"}, ensure_ascii=False))
+          PY

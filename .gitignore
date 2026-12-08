@@ -28,3 +28,6 @@ artifacts/*.json
 
 # Isolated clustering run artifacts
 artifacts/o04-clustering*/
+
+# Isolated retrieval index
+artifacts/o07-index*/
