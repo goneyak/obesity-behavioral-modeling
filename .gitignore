@@ -31,3 +31,8 @@ artifacts/o04-clustering*/
 
 # Isolated retrieval index
 artifacts/o07-index*/
+
+# Per-run outputs and local secrets
+artifacts/runs/
+.env.*
+!.env.example

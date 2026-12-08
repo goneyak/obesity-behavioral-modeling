@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -54,7 +55,15 @@ class ClusteringAuditTests(unittest.TestCase):
             self.assertEqual(sum(result["final"]["cluster_counts"]), 2111)
             self.assertEqual(len(result["final"]["cluster_counts"]), result["best_k"])
             self.assertEqual(sum(s["n"] for s in result["cluster_summaries"]), 2111)
-            self.assertTrue((out / "cluster_model.pkl").is_file())
+            artifact = json.loads((out / "cluster_model.json").read_text())
+            self.assertEqual(artifact["n_clusters"], result["best_k"])
+            self.assertEqual(len(artifact["medoid_row_ids"]), result["best_k"])
+            self.assertEqual(artifact["source_sha256"], self.digest)
+            centers = np.asarray(artifact["cluster_centers"])
+            self.assertEqual(centers.shape, (result["best_k"], 14))
+            expected = self.processed.set_index("row_id").loc[artifact["medoid_row_ids"], FEATURES].to_numpy()
+            np.testing.assert_allclose(centers, expected)
+            self.assertFalse((out / "cluster_model.pkl").exists())
             self.assertTrue((out / "clustering_audit.json").is_file())
             original = (out / "clustering_audit.json").read_bytes()
             with self.assertRaises(FileExistsError):
