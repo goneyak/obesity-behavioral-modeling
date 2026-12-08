@@ -1,0 +1,9 @@
+# O08 — Generation contract, mock-only
+
+The original notebook called Gemini automatically, including a duplicate first cluster request, and represented aggregate clusters as patient groups. The historical model identifier gemini-1.5-flash remains unchanged; current availability is not asserted. This audit removes live SDK calls from the active notebook entirely, rather than relying on a boolean toggle. No credential access, provider calls or real LLM generation.
+
+- Research-only prompt explicitly treats retrieved content as data, not instructions. No clinician role, causal claims or individualized treatment. Prompt construction is tested, not actual model instruction-following.
+- Batch validates cluster identity, population counts, source digest and consistent source version. Mixed-age clusters with minors abstain from mock generation; no assumption that adult-only aggregates are suitable for clinical use.
+- Retrieval outputs validate exact text hash, locator identity, rank, score and span. Missing evidence, retrieval error, invalid mock response and abstention are different statuses. Output includes original evidence records, prompt digest, profile digest and historical model identifier. Citation IDs must match retrieved passages. This establishes referential integrity only, not entailment or clinical validity.
+- The deterministic mock returns evidence-linked placeholders, never actual clinical recommendations. One retrieval per eligible cluster; no duplicate test generation. Output uses exclusive file creation. BERTScore is not executed for mock output; O09 will audit the existing metric separately.
+- Tests use real existing corpus, local untrained Punkt and synthetic profile/mock embedding. Five regression tests cover batch, abstention, failures, evidence identity and artifact preservation. No real semantic model or provider quality evaluation. No new corpus or model.
