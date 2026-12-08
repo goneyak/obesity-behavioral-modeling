@@ -1,0 +1,13 @@
+# O07 — Retrieval and source integrity
+
+The existing tracked text file declares adaptation from WHO/CDC/AHA but supplies no original document URLs, editions, dates, or claim-specific citations. It is classified as **unverified secondary educational text**. No clinical source authentication or medical recommendation validation is claimed. The original corpus is unchanged; primary guideline ingestion is a V2 approval gate.
+
+Keep the historical MiniLM model family, normalized cosine ranking, 3-unit window and 2-unit stride. Correct information loss by retaining headings, bullets and short qualifying fragments, limiting windows to heading/page boundaries and recording exact offsets. This changes passage boundaries and potentially retrieval results; it does not establish an improvement in retrieval quality. Original tokenizer is locally cached English Punkt, with no automatic resource downloads. PDF support retains page-scoped offsets into extracted text rather than claiming exact PDF byte offsets. PDFs remain unverified; no PDF is in the current corpus.
+
+Each passage has source filename, raw source SHA-256, section, page if applicable, decoded/extracted text character span, chunk text hash and stable ID. Source status is returned with every result. Index uses numeric-only NPY (allow_pickle=False) and JSON manifest, checks corpus identity, dimension, finite normalized embeddings and vector checksum. Ranking ties are deterministic; cosine is not clinical confidence. No relevance threshold or new model selected. Exclusive run directories preserve old artifacts.
+
+Production retrieval requires a locally cached explicit 40-hex revision of the existing sentence-transformers/all-MiniLM-L6-v2 and local English Punkt resources. Set OBESITY_EMBEDDING_REVISION to that revision before running Notebook 4. No revision was chosen or model downloaded during this audit. Existing checkpoint availability, trained-tokenizer outputs and real semantic retrieval performance are not verified. CI uses an untrained Punkt instance as a structural fixture and deterministic mock vectors on the actual text, not a semantic model or independent gold set. Real retrieval evaluation belongs to V2. Notebook retrieval no longer requires credentials or inline installs; live calls are disabled by default pending O08. No paid API was invoked.
+
+Tests verify full non-whitespace text coverage, exact character spans, qualifier retention, heading boundaries, stable IDs, source/model identity, file checksum, deterministic rank, malformed arrays and exclusive output. Run from root:
+
+    python -m unittest discover -s tests -p 'test_rag_retrieval.py'
