@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import pickle
 import warnings
 from pathlib import Path
 
@@ -153,9 +152,18 @@ def run(source, output):
     (output / "clustering_audit.json").write_text(report_json, encoding="utf-8")
     (output / "cluster_summaries.json").write_text(summary_json, encoding="utf-8")
     processed.assign(cluster=labels).to_csv(output / "obesity_with_clusters.csv", index=False)
-    with (output / "cluster_model.pkl").open("xb") as f:
-        pickle.dump({"model": model, "scaler": scaler, "features": FEATURES,
-                     "n_clusters": report["best_k"], "source_sha256": digest}, f)
+    # Data-only fitted medoids and transform parameters; no executable pickle.
+    from scripts.prediction_preprocessing import MAPS
+    from scripts.runtime import write_json
+    write_json(output / "cluster_model.json", {
+        "schema_version": 1, "model": "KMedoids", "metric": "euclidean",
+        "method": "alternate", "init": "heuristic", "seed": SEED,
+        "features": FEATURES, "category_maps": MAPS, "continuous": CONTINUOUS,
+        "scaler_mean": scaler.mean_.tolist(), "scaler_scale": scaler.scale_.tolist(),
+        "n_clusters": report["best_k"], "source_sha256": digest,
+        "medoid_row_ids": [processed.iloc[int(i)]["row_id"] for i in model.medoid_indices_],
+        "cluster_centers": model.cluster_centers_.tolist(),
+    })
     return report
 
 

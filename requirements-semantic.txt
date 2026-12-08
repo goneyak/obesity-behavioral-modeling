@@ -1,0 +1,4 @@
+# Optional local semantic retrieval; not exercised by core CI.
+-r requirements.txt
+sentence-transformers==3.4.1
+PyPDF2==3.0.1
