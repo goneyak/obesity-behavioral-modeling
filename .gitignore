@@ -25,3 +25,6 @@ artifacts/*.json
 # Environment variables
 .env
 
+
+# Isolated clustering run artifacts
+artifacts/o04-clustering*/
