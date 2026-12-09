@@ -1,81 +1,70 @@
-# Precision Lifestyle AI — Obesity Behavioral Modeling & Evidence Retrieval
+# Obesity Behavioral Modeling
 
-**Research engineering prototype, not a clinical decision system.** This repository contains two distinct research stages: an audited original cross-sectional ML study (V1.1) and a separate V2 prototype for behavior-conditioned evidence retrieval, explicit applicability and abstention. V2 implements and tests research infrastructure; its independent semantic and clinical evaluation remains blocked.
+**Leakage-aware machine learning and exploratory clustering**
 
-| Version | Scope | Status |
-| --- | --- | --- |
-| [Original study](https://github.com/goneyak/rag-llm-obesity/tree/archive/pre-audit-2026-12-08) | Original notebooks, source data and report | Preserved |
-| [V1.1 audited baseline](https://github.com/goneyak/rag-llm-obesity/tree/archive/v1.1-audited-2026-12-08) | Data integrity, leakage-aware ML, traceable retrieval and mock generation | Verified internal ML and offline execution |
-| [V2 engineering prototype](docs/v2/p07-finalization.md) | Matched retrieval, evidence registry, applicability and evaluation contracts | Structural tests; independent evaluation pending |
+An individual Georgia Tech ISyE 6740 project examining whether lifestyle, demographic and behavioral features can classify recorded obesity status, and how reliably that performance can be evaluated. The original coursework was revisited to audit data leakage, strengthen validation and make the experiments reproducible.
 
-## V2 research question
+## Key results
 
-Does structured behavioral topic mapping improve evidence retrieval relative to a natural-language representation of the same observed information? Can explicit applicability checks support appropriate abstention without unnecessarily reducing educational coverage? These are proposed paired experiments, not demonstrated effects. See the [protocol](docs/v2/protocol.md) and [targeted related-work review](docs/proposals/v2-02-related-work-and-gap.md).
+| ROC-AUC | Balanced accuracy | Exact predictor-group overlap |
+| ---: | ---: | ---: |
+| **0.8797** | **0.8022** | **7 → 0** |
+
+Results from the audited V1.1 group-isolated holdout (411 records). Overlap refers to exact groups shared between training and test sets in the original versus corrected split. These are internal evaluation results, not clinical validation.
+
+## Research design
+
+The study combines two complementary analyses:
+
+- **Classification:** logistic regression on 14 predictors, excluding height and weight to avoid directly encoding the measurements used to construct obesity labels.
+- **Clustering:** K-Medoids to explore patterns in the cohort without using obesity labels as clustering features.
+
+The audit retains the original models and target definition. Its main contribution is a more defensible evaluation protocol.
 
 ```mermaid
-flowchart TD
-    P[Authored synthetic profile] --> Q[Typed observations and unknown states]
-    Q --> A[Generic query A]
-    Q --> B[Historical medoid summary B]
-    Q --> C[Structured topics C]
-    Q --> E[Same-information natural language E]
-    A --> R[Shared fixture retrieval]
-    B --> R
-    C --> R
-    E --> R
-    S[Source registry and exact legacy corpus] --> R
-    R --> T[Ranked passage identity and annotations]
-    T --> U[C internal placeholders]
-    T --> D[D source and applicability gate]
-    U --> V[Evaluation readiness audit]
-    D --> V
-    G[Future independent judgments] -. missing .-> V
+flowchart LR
+    A[UCI obesity data] --> B[Data integrity audit]
+    B --> C[Exploratory K-Medoids]
+    B --> D[14-feature classification]
+    D --> E[Exact predictor group isolation]
+    E --> F[Training-only preprocessing]
+    F --> G[Held-out and cross-validation metrics]
+    C --> H[Cluster interpretation]
 ```
 
-### What is implemented
+## Data
 
-| Module | Research engineering contribution |
-| --- | --- |
-| [Profile and topics](docs/v2/p02-profile.md) | 20 typed fields; observed, unknown, invalid and conflict states; explicit context; matched-information C/E queries |
-| [Evidence registry](docs/v2/p03-evidence.md) | Source identity, rights status, authority and separate passage annotations; unapproved source ingestion blocked |
-| [Matched retrieval](docs/v2/p04-retrieval.md) | Shared corpus, index and top-k; source-bound V1.1 medoid comparator; ranks and hashes |
-| [Applicability](docs/v2/p05-applicability.md) | C/D comparison with identical ranks; explicit source blocking, profile checks and artificial rule probes |
-| [Evaluation](docs/v2/p06-evaluation.md) | Graded qrels arithmetic, matched C−E contrasts, split isolation, explicit claim and abstention denominators; readiness gate |
+The [UCI Obesity Dataset](https://doi.org/10.24432/C5H31Z) contains 2,111 records, 16 input attributes and a recorded obesity-level label, with ages spanning 14–61 in Mexico, Peru and Colombia. Approximately 77% of records were generated synthetically according to the source documentation; individual synthetic provenance is unavailable.
 
-### Observed V2 execution
+The repository preserves the original [CSV](data/obesity.csv). The classifier uses 14 predictors and combines the three obesity categories into a binary target; it does not estimate future disease risk.
 
-[Engineering CI run 48194997474](https://github.com/goneyak/rag-llm-obesity/actions/runs/48194997474), commit `d76cd17459bca91a5c47b3f867ef28745cb0693f`: 70 regression tests passed, four V1.1 notebooks executed, ten authored development profiles processed; 98 passages from the existing historical text.
+**Attribution:** Fabio Mendoza Palechor and Alexis De la Hoz Manotas (2019), *Estimation of Obesity Levels Based On Eating Habits and Physical Condition*, UCI Machine Learning Repository, [DOI: 10.24432/C5H31Z](https://doi.org/10.24432/C5H31Z). Dataset license: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The tracked CSV is unchanged from the original coursework archive; feature transformations occur during analysis. This license does not extend to the repository's separate historical guideline text or code. See the [source data paper](https://doi.org/10.1016/j.dib.2019.104344).
 
-| Arm | Structural retrieval runs | Excluded |
-| --- | ---: | ---: |
-| A Generic | 10 | 0 |
-| B Cluster summary | 5 | 5 |
-| C Structured | 10 | 0 |
-| E Natural language | 10 | 0 |
+## Evaluation and leakage audit
 
-D uses the C ranking and abstains on all ten development cases; 50 retrieved passage occurrences are blocked because the source is unapproved. C produces internal nonclinical placeholders only. This is a source policy verification, **not a measured safety rate, clinical applicability or retrieval quality**. The hash-vector fixture is deliberately nonsemantic. All actual semantic and clinical metrics are null; no held-out cases evaluated, no independent qrels, no live LLM calls. Six official source candidates are registered as metadata only. 
+The original workflow scaled data before splitting and allowed identical predictor groups to appear on both sides of the train/test boundary. The revised evaluation fits preprocessing within training folds and isolates exact predictor groups in the holdout and all five CV folds.
 
-## V1.1 research baseline
+| Metric | Original split (E01) | Fold-local scaling (E02) | Group-isolated (E03) | Majority baseline (E04) |
+| --- | ---: | ---: | ---: | ---: |
+| Test records | 423 | 423 | 411 | 411 |
+| Accuracy | 0.7305 | 0.7305 | 0.7932 | 0.5377 |
+| Balanced accuracy | 0.7392 | 0.7392 | 0.8022 | 0.5000 |
+| F1 (obesity class) | 0.7444 | 0.7444 | 0.8046 | 0.0000 |
+| ROC-AUC | 0.8299 | 0.8301 | 0.8797 | 0.5000 |
+| Five-fold mean ROC-AUC | 0.8456 | 0.8457 | 0.8372 | 0.5000 |
+| Shared exact predictor groups | 7 | 7 | 0 | 0 |
 
-Cross-sectional obesity-label classification and descriptive KMedoids clustering use the original dataset and models. The classifier is independent of the retrieval path and is not an intervention selector. Full evidence: [O12 audit](docs/o12-final-audit.md); original [project report](doc/project_report.pdf) remains unchanged.
+E01 is a historical, leakage-prone reference, not a valid performance estimate. E01 and E02 use the same split; fold-local scaling changes ROC-AUC by only +0.000157. E03 uses a different holdout, so its higher holdout score cannot be attributed solely to leakage correction. Group isolation does not address unknown synthetic-parent relationships or near-duplicates.
 
-| Internal evaluation | Legacy E01 | Group-isolated E03 |
-| --- | ---: | ---: |
-| Holdout rows | 423 | 411 |
-| Accuracy | 0.7305 | 0.7932 |
-| Balanced accuracy | 0.7392 | 0.8022 |
-| F1 | 0.7444 | 0.8046 |
-| ROC-AUC | 0.8299 | 0.8797 |
-| Five-fold CV mean ROC-AUC | 0.8456 | 0.8372 |
-| Shared exact predictor groups (train/test) | 7 | 0 |
+Evidence: [complete audit and results](docs/o12-final-audit.md), [evaluation design](docs/o06-ml-evaluation.md), [ML evaluation CI](https://github.com/goneyak/rag-llm-obesity/actions/runs/48071373314), [independent engineering rerun](https://github.com/goneyak/rag-llm-obesity/actions/runs/48075042561).
 
-Sources: [O06 CI](https://github.com/goneyak/rag-llm-obesity/actions/runs/48071373314), [O11 CI](https://github.com/goneyak/rag-llm-obesity/actions/runs/48075042561). E01/E03 use different test sets; score differences cannot be attributed solely to leakage corrections. E01/E02 same-split correction changes AUC by only +0.000157 with unchanged accuracy. Exact grouping does not exclude synthetic-parent or near-duplicate leakage. KMedoids selected k=8; full-cohort silhouette 0.1404 indicates weak separation, not clinically validated phenotypes.
+## Exploratory clustering
 
-Dataset: [UCI Obesity Dataset](https://archive.ics.uci.edu/dataset/544/estimation+of+obesity+levels+based+on+eating+habits+and+physical+condition), 2,111 rows, 17 columns including target, 14 inputs excluding height/weight and target, ages 14–61. Reported approximately 77% synthetic records; no row-level origin or parent identifier. No external validation, prospective risk prediction, or clinical effect claim.
+K-Medoids selected eight clusters. The full-cohort silhouette score was **0.1404**, indicating weak separation. The clusters are useful for exploratory description, but are not validated clinical phenotypes or treatment groups. See the [clustering analysis](docs/o04-clustering.md).
 
-## Reproduce offline
+## Reproduce the experiments
 
-Python 3.11 on Linux is the tested core environment. Use fresh output paths. Dependency installation may require network access; subsequent structural execution needs no model weights or provider credentials.
+Python 3.11 on Linux; install dependencies from the repository root. Use fresh output paths.
 
 ```bash
 python -m venv .venv
@@ -83,33 +72,31 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pip check
 python -m unittest discover -s tests -p 'test_*.py'
+python -m scripts.ml_evaluation --output /tmp/obesity-ml-evaluation.json
 python -m scripts.integration --output-dir artifacts/runs/integration-01
 python -m scripts.notebook_smoke --run-id notebooks-01
-python -m v2.retrieval --legacy-dir artifacts/runs/integration-01/clustering --output-dir artifacts/runs/v2-p04-01
-python -m v2.applicability --retrieval-report artifacts/runs/v2-p04-01/matched_retrieval.json --output artifacts/runs/v2-p04-01/applicability.json
-python -m v2.evaluation --retrieval-report artifacts/runs/v2-p04-01/matched_retrieval.json --applicability-report artifacts/runs/v2-p04-01/applicability.json --output artifacts/runs/v2-p04-01/evaluation.json
 ```
 
-The last command intentionally reports blocked readiness and null performance metrics. Original MiniLM, Gemini 1.5 Flash and BERTScore model choices are preserved; [optional semantic dependencies](requirements-semantic.txt) have not been verified. The default V1.1 semantic notebook path is not CI-tested. See [O07](docs/o07-rag-retrieval.md) and [O11](docs/o11-integration.md). 
+The integrated workflow includes offline retrieval fixtures, not live LLM calls. [Engineering CI](https://github.com/goneyak/rag-llm-obesity/actions/runs/48194997474) previously passed 70 regression tests and executed all four notebooks in the offline engineering path.
 
-## Repository map
-
-| Path | Purpose |
+| Path | Contents |
 | --- | --- |
-| [v2/](v2/) | Separate prototype modules and authored development fixtures |
-| [docs/v2/](docs/v2/) | Protocol, specifications, final evidence and open gates |
-| [code/](code/) | Original four audited notebooks |
-| [scripts/](scripts/) | V1.1 ML and offline retrieval modules |
-| [tests/](tests/) | Baseline and V2 regression tests |
-| [data/](data/) | Unchanged source CSV and unverified secondary text |
-| [artifacts/](artifacts/) | Local gitignored run outputs |
-| [.github/workflows/](.github/workflows/) | Focused and integrated CI |
+| [code/](code/) | Four audited notebooks |
+| [scripts/](scripts/) | Data audit, preprocessing, clustering, ML evaluation and integration |
+| [tests/](tests/) | Regression and documentation tests |
+| [docs/](docs/README.md) | Technical documentation, experiment history and reproduction details |
+| [Original report](doc/project_report.pdf) | Preserved academic submission |
 
-## Research validation still required
+## Limitations
 
-1. Authorize a versioned primary corpus with documented rights and reviewed recommendation-level applicability.
-2. Verify the cached MiniLM revision and token budget; ensure C/E facts are not lost through truncation.
-3. Freeze independent held-out case families, obtain blinded relevance and claim judgments, adjudicate and lock the labels.
-4. Implement the approved real-semantic evaluation path; run paired comparisons, applicability and coverage analysis with transparent exclusions and uncertainty.
+This is a cross-sectional dataset with a high proportion of synthetic records, weak cluster separation and no external validation or calibration. Exact duplicate isolation is not sufficient to rule out synthetic-parent dependence. The results describe recorded label classification, not causality, diagnosis, prospective prediction or intervention effectiveness.
 
-See the [audit scope](docs/audit-scope.md) and [P7 finalization record](docs/v2/p07-finalization.md). No actual medical recommendation, diagnosis, real LLM or paid API execution. Do not use for individual care. Source licensing, independent review and research validation remain open.
+## Future research: evidence retrieval
+
+A separate V2 prototype explores behavior-conditioned evidence retrieval, source provenance and applicability-based abstention. It implements matched retrieval experiments and evaluation contracts using a deliberately nonsemantic hash-vector fixture. No independent semantic relevance judgments, held-out clinical evaluation, live LLM output or clinical performance metrics are available.
+
+The historical guideline text is an unverified secondary adaptation with unresolved redistribution rights; it is not an approved clinical corpus. The UCI dataset license does not cover it. See the [source registry](v2/evidence/source_registry.json) and [V2 engineering record](docs/v2/p07-finalization.md) for status and open validation requirements.
+
+## Academic context
+
+Individual coursework, Georgia Institute of Technology — ISyE 6740 (Computational Data Analysis). The [original report](doc/project_report.pdf) and [original archive](https://github.com/goneyak/rag-llm-obesity/tree/archive/pre-audit-2026-12-08) are preserved unchanged; the [audited V1.1 archive](https://github.com/goneyak/rag-llm-obesity/tree/archive/v1.1-audited-2026-12-08) records the subsequent methodological and engineering work. This repository is for research and education, not individual clinical care.
