@@ -27,6 +27,11 @@ jobs:
       - run: python -m scripts.integration --output-dir /tmp/obesity-o11
       - run: python -m scripts.notebook_smoke --run-id ci-notebooks
       - run: python -m v2.retrieval --legacy-dir /tmp/obesity-o11/clustering --output-dir /tmp/obesity-v2-p04
+      - run: python -m v2.applicability --retrieval-report /tmp/obesity-v2-p04/matched_retrieval.json --output /tmp/obesity-v2-p04/applicability.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obesity-v2-p05-structural
+          path: /tmp/obesity-v2-p04/applicability.json
       - uses: actions/upload-artifact@v4
         with:
           name: obesity-v2-p04-structural
