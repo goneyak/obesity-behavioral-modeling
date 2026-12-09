@@ -26,6 +26,11 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_*.py'
       - run: python -m scripts.integration --output-dir /tmp/obesity-o11
       - run: python -m scripts.notebook_smoke --run-id ci-notebooks
+      - run: python -m v2.retrieval --legacy-dir /tmp/obesity-o11/clustering --output-dir /tmp/obesity-v2-p04
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obesity-v2-p04-structural
+          path: /tmp/obesity-v2-p04/matched_retrieval.json
       - uses: actions/upload-artifact@v4
         with:
           name: obesity-o11-integration
