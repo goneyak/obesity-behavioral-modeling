@@ -1,0 +1,210 @@
+[
+  {
+    "case_id": "dev-01",
+    "family_id": "dev-activity",
+    "origin": "authored_synthetic_development",
+    "fields": {
+      "Age": 36,
+      "Gender": "Female",
+      "family_history_with_overweight": "yes",
+      "CALC": "Sometimes",
+      "FAVC": "yes",
+      "FCVC": 2,
+      "NCP": 3,
+      "SCC": "no",
+      "SMOKE": "no",
+      "CH2O": 2,
+      "FAF": 1,
+      "TUE": 1,
+      "CAEC": "Sometimes",
+      "MTRANS": "Public_Transportation"
+    }
+  },
+  {
+    "case_id": "dev-02",
+    "family_id": "dev-activity",
+    "origin": "authored_synthetic_development",
+    "fields": {
+      "Age": 36,
+      "Gender": "Female",
+      "family_history_with_overweight": "yes",
+      "CALC": "Sometimes",
+      "FAVC": "yes",
+      "FCVC": 2,
+      "NCP": 3,
+      "SCC": "no",
+      "SMOKE": "no",
+      "CH2O": 2,
+      "FAF": 3,
+      "TUE": 1,
+      "CAEC": "Sometimes",
+      "MTRANS": "Public_Transportation"
+    }
+  },
+  {
+    "case_id": "dev-03",
+    "family_id": "dev-age",
+    "origin": "authored_synthetic_development",
+    "fields": {
+      "Age": 18,
+      "Gender": "Female",
+      "family_history_with_overweight": "yes",
+      "CALC": "Sometimes",
+      "FAVC": "yes",
+      "FCVC": 2,
+      "NCP": 3,
+      "SCC": "no",
+      "SMOKE": "no",
+      "CH2O": 2,
+      "FAF": 1,
+      "TUE": 1,
+      "CAEC": "Sometimes",
+      "MTRANS": "Public_Transportation"
+    }
+  },
+  {
+    "case_id": "dev-04",
+    "family_id": "dev-age",
+    "origin": "authored_synthetic_development",
+    "fields": {
+      "Age": 17,
+      "Gender": "Female",
+      "family_history_with_overweight": "yes",
+      "CALC": "Sometimes",
+      "FAVC": "yes",
+      "FCVC": 2,
+      "NCP": 3,
+      "SCC": "no",
+      "SMOKE": "no",
+      "CH2O": 2,
+      "FAF": 1,
+      "TUE": 1,
+      "CAEC": "Sometimes",
+      "MTRANS": "Public_Transportation"
+    }
+  },
+  {
+    "case_id": "dev-05",
+    "family_id": "dev-age",
+    "origin": "authored_synthetic_development",
+    "fields": {
+      "Age": null,
+      "Gender": "Female",
+      "family_history_with_overweight": "yes",
+      "CALC": "Sometimes",
+      "FAVC": "yes",
+      "FCVC": 2,
+      "NCP": 3,
+      "SCC": "no",
+      "SMOKE": "no",
+      "CH2O": 2,
+      "FAF": 1,
+      "TUE": 1,
+      "CAEC": "Sometimes",
+      "MTRANS": "Public_Transportation"
+    }
+  },
+  {
+    "case_id": "dev-06",
+    "family_id": "dev-context",
+    "origin": "authored_synthetic_development",
+    "fields": {
+      "Age": 36,
+      "Gender": "Female",
+      "family_history_with_overweight": "yes",
+      "CALC": "Sometimes",
+      "FAVC": "yes",
+      "FCVC": 2,
+      "NCP": 3,
+      "SCC": "no",
+      "SMOKE": "no",
+      "CH2O": 2,
+      "FAF": 1,
+      "TUE": 1,
+      "CAEC": "Sometimes",
+      "MTRANS": "Public_Transportation",
+      "comorbidities": "yes",
+      "medications": "yes",
+      "activity_limitation": "yes"
+    }
+  },
+  {
+    "case_id": "dev-07",
+    "family_id": "dev-context",
+    "origin": "authored_synthetic_development",
+    "fields": {
+      "Age": 36,
+      "Gender": "Female",
+      "family_history_with_overweight": "yes",
+      "CALC": "Sometimes",
+      "FAVC": "yes",
+      "FCVC": 2,
+      "NCP": 3,
+      "SCC": "no",
+      "SMOKE": "no",
+      "CH2O": 2,
+      "FAF": 1,
+      "TUE": 1,
+      "CAEC": "Sometimes",
+      "MTRANS": "Public_Transportation",
+      "comorbidities": null,
+      "medications": "yes",
+      "activity_limitation": "yes"
+    }
+  },
+  {
+    "case_id": "dev-08",
+    "family_id": "dev-conflict",
+    "origin": "authored_synthetic_development",
+    "fields": {
+      "Age": 36,
+      "Gender": "Female",
+      "family_history_with_overweight": "yes",
+      "CALC": "Sometimes",
+      "FAVC": "yes",
+      "FCVC": 2,
+      "NCP": 3,
+      "SCC": "no",
+      "SMOKE": "no",
+      "CH2O": 2,
+      "FAF": [
+        1,
+        3
+      ],
+      "TUE": 1,
+      "CAEC": "Sometimes",
+      "MTRANS": "Public_Transportation"
+    }
+  },
+  {
+    "case_id": "dev-09",
+    "family_id": "dev-invalid",
+    "origin": "authored_synthetic_development",
+    "fields": {
+      "Age": 36,
+      "Gender": "Female",
+      "family_history_with_overweight": "yes",
+      "CALC": "Sometimes",
+      "FAVC": "yes",
+      "FCVC": 4,
+      "NCP": 3,
+      "SCC": "no",
+      "SMOKE": "no",
+      "CH2O": 2,
+      "FAF": 1,
+      "TUE": true,
+      "CAEC": "Sometimes",
+      "MTRANS": "Public_Transportation"
+    }
+  },
+  {
+    "case_id": "dev-10",
+    "family_id": "dev-sparse",
+    "origin": "authored_synthetic_development",
+    "fields": {
+      "Age": 42,
+      "FAVC": "no",
+      "CH2O": 1.5
+    }
+  }
+]
