@@ -95,7 +95,7 @@ This is a cross-sectional dataset with a high proportion of synthetic records, w
 
 A separate V2 prototype explores behavior-conditioned evidence retrieval, source provenance and applicability-based abstention. It implements matched retrieval experiments and evaluation contracts using a deliberately nonsemantic hash-vector fixture. No independent semantic relevance judgments, held-out clinical evaluation, live LLM output or clinical performance metrics are available.
 
-The historical guideline text is an unverified secondary adaptation with unresolved redistribution rights; it is not an approved clinical corpus. The UCI dataset license does not cover it. See the [source registry](v2/evidence/source_registry.json) and [V2 engineering record](docs/v2/p07-finalization.md) for status and open validation requirements.
+See the [source registry](v2/evidence/source_registry.json) and [V2 engineering record](docs/v2/p07-finalization.md) for status and open validation requirements.
 
 ## Academic context
 
