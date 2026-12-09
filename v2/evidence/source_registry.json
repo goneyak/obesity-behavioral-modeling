@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-09",
+  "sources": [
+    {
+      "id": "legacy-secondary",
+      "title": "Historical obesity management educational adaptation",
+      "publisher": "Unverified adaptation attributed to WHO, CDC and AHA",
+      "kind": "secondary_unverified",
+      "version": null,
+      "url": null,
+      "publication_date": null,
+      "last_updated": null,
+      "scope": [
+        "engineering_fixture"
+      ],
+      "rights": {
+        "status": "unverified",
+        "license": null,
+        "url": null,
+        "restrictions": "Existing tracked artifact only; no clinical use or new redistribution approval."
+      },
+      "status": "engineering_only",
+      "local_path": "data/guidelines/obesity_management_guidelines.txt",
+      "git_blob_sha1": "9d0a1ad5676446535540dcbd63f934837cceba29"
+    },
+    {
+      "id": "nice-ng246",
+      "title": "Overweight and obesity management (NG246)",
+      "publisher": "NICE",
+      "kind": "clinical_guideline",
+      "version": "2026-01-08",
+      "url": "https://www.nice.org.uk/guidance/ng246",
+      "publication_date": "2025-01-14",
+      "last_updated": "2026-01-08",
+      "scope": [
+        "behavioral_support",
+        "diet",
+        "physical_activity",
+        "applicability"
+      ],
+      "rights": {
+        "status": "permission_required_review",
+        "license": "NICE UK Open Content Licence",
+        "url": "https://www.nice.org.uk/reusing-our-content/nice-uk-open-content-licence",
+        "restrictions": "UK-only licence; AI purposes and overseas use require specific rights review and potentially permission. No text ingestion."
+      },
+      "status": "candidate"
+    },
+    {
+      "id": "who-pa-2020",
+      "title": "WHO guidelines on physical activity and sedentary behaviour",
+      "publisher": "WHO",
+      "kind": "public_health_guideline",
+      "version": "2020",
+      "url": "https://www.who.int/publications/i/item/9789240015128/",
+      "publication_date": "2020-11-25",
+      "last_updated": null,
+      "scope": [
+        "physical_activity",
+        "sedentary_behavior"
+      ],
+      "rights": {
+        "status": "license_conditions_review",
+        "license": "CC BY-NC-SA 3.0 IGO",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+        "restrictions": "Noncommercial, attribution, share-alike, third-party rights and intended distribution review before ingestion."
+      },
+      "status": "candidate"
+    },
+    {
+      "id": "who-carbohydrate-2023",
+      "title": "Carbohydrate intake for adults and children: WHO guideline",
+      "publisher": "WHO",
+      "kind": "public_health_guideline",
+      "version": "2023",
+      "url": "https://www.who.int/publications/i/item/9789240073593",
+      "publication_date": "2023-07-17",
+      "last_updated": null,
+      "scope": [
+        "diet",
+        "vegetable_consumption"
+      ],
+      "rights": {
+        "status": "document_license_pending",
+        "license": null,
+        "url": "https://www.who.int/about/policies/publishing/copyright",
+        "restrictions": "Verify document-specific licence, third-party exceptions and intended use before ingestion."
+      },
+      "status": "candidate"
+    },
+    {
+      "id": "who-fat-2023",
+      "title": "Total fat intake for the prevention of unhealthy weight gain in adults and children",
+      "publisher": "WHO",
+      "kind": "public_health_guideline",
+      "version": "2023",
+      "url": "https://www.who.int/publications/i/item/9789240073654",
+      "publication_date": "2023-07-17",
+      "last_updated": null,
+      "scope": [
+        "diet"
+      ],
+      "rights": {
+        "status": "document_license_pending",
+        "license": null,
+        "url": "https://www.who.int/about/policies/publishing/copyright",
+        "restrictions": "Verify document-specific licence, third-party exceptions and intended use before ingestion."
+      },
+      "status": "candidate"
+    },
+    {
+      "id": "who-healthy-diet-2026",
+      "title": "Healthy diet",
+      "publisher": "WHO",
+      "kind": "public_health_fact_sheet",
+      "version": "2026-01-26",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+      "publication_date": "2026-01-26",
+      "last_updated": null,
+      "scope": [
+        "diet"
+      ],
+      "rights": {
+        "status": "document_license_pending",
+        "license": null,
+        "url": "https://www.who.int/about/policies/publishing/copyright",
+        "restrictions": "Public-facing overview, not a separately graded guideline; verify reuse terms."
+      },
+      "status": "candidate"
+    },
+    {
+      "id": "oc-adult-cpg",
+      "title": "Canadian Adult Obesity Clinical Practice Guideline",
+      "publisher": "Obesity Canada",
+      "kind": "clinical_guideline",
+      "version": null,
+      "url": "https://obesitycanada.ca/healthcare-professionals/adult-clinical-practice-guideline/",
+      "publication_date": null,
+      "last_updated": null,
+      "scope": [
+        "behavioral_support",
+        "diet",
+        "physical_activity",
+        "applicability"
+      ],
+      "rights": {
+        "status": "permission_required_review",
+        "license": null,
+        "url": "https://obesitycanada.ca/healthcare-professionals/adult-clinical-practice-guideline/",
+        "restrictions": "Living chapter versions and adaptation/licensing permission require verification."
+      },
+      "status": "candidate"
+    }
+  ]
+}
