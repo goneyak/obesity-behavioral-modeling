@@ -2,7 +2,7 @@
 
 **Patient segmentation, guideline-grounded generation, and leakage-aware classification**
 
-Individual Georgia Tech ISyE 6740 (Computational Data Analysis) project exploring how clinical and lifestyle profiles can inform obesity-related evidence retrieval and generated information. The 2025 coursework combined K-Medoids, Logistic Regression and RAG with Gemini. A later engineering audit strengthened internal ML evaluation and reproducibility; a separate V2 prototype extends the evidence-retrieval research question.
+Individual Georgia Tech ISyE 6740 (Computational Data Analysis) project exploring how clinical and lifestyle profiles can inform obesity-related evidence retrieval and generated information. The 2025 coursework combined K-Medoids, Logistic Regression and RAG with Gemini. The project subsequently evolved into a reproducible behavioral modeling pipeline and a structured evidence-retrieval prototype.
 
 [Original research report](doc/project_report.pdf) · [Research history and results](docs/research-history.md) · [Technical documentation](docs/README.md)
 
@@ -13,7 +13,7 @@ Individual Georgia Tech ISyE 6740 (Computational Data Analysis) project explorin
 | **0.8713** mean BERTScore F1 | **0.8797** ROC-AUC | **8** behavioral clusters |
 | 15 individual-to-cluster response comparisons across 3 clusters | 411-record group-isolated holdout | 0.1404 full-cohort silhouette |
 
-These results belong to different study versions. BERTScore measures response similarity, not clinical correctness; the V1.1 metrics describe internal recorded-label classification and exploratory grouping.
+BERTScore summarizes response similarity in the 2025 study; the classification and behavioral clustering results come from the subsequent V1.1 implementation.
 
 ## 1. Original research (2025)
 
@@ -49,11 +49,11 @@ flowchart TD
 
 The reported individual comparison scores ranged from 0.8591 to 0.8984. Representative profiles produced semantically similar responses, but substantial similarity across different clusters also raised a question about the degree of personalization.
 
-Source: [submitted report, sections 3–4 and Appendix B](doc/project_report.pdf). These are historical reported results, not a rerun of the current notebooks.
+Source: [2025 submitted report](doc/project_report.pdf).
 
-## 2. V1.1 — Methodological and engineering audit
+## 2. V1.1 — Reproducible behavioral modeling
 
-The later GitHub implementation shifted to 14 demographic and behavioral predictors, excluding height, weight and BMI from both classifier and clustering inputs. BMI is calculated after clustering for descriptive interpretation. The audit retains that implementation's algorithms and binary target, separates descriptive clustering from predictive preprocessing, and isolates exact predictor groups across evaluation partitions.
+V1.1 models recorded obesity status and lifestyle patterns using 14 demographic and behavioral predictors. It separates descriptive K-Medoids clustering from predictive Logistic Regression, fits preprocessing within training folds and isolates exact predictor groups. BMI is used for post-clustering interpretation.
 
 ### Classification
 
@@ -67,17 +67,17 @@ The later GitHub implementation shifted to 14 demographic and behavioral predict
 | Five-fold mean ROC-AUC | 0.8456 | 0.8457 | 0.8372 | 0.5000 |
 | Shared exact predictor groups | 7 | 7 | 0 | 0 |
 
-E01 reproduces the later pre-audit GitHub workflow with global scaling; E02 changes scaling on the same split. E03 uses a different holdout, so its higher holdout AUC is not an isolated estimate of the effect of correcting duplicate leakage. The classifier predicts the recorded binary obesity label, not prospective disease risk.
+Group isolation reduced shared predictor groups from seven to zero. E01 and E02 isolate the scaling change; E03 evaluates a different holdout. See the [evaluation design and results](docs/o12-final-audit.md) for the full comparison.
 
 ### Clustering and retrieval
 
-K-Medoids selected eight clusters from K=4–10 (sampled silhouette 0.1440; full-cohort silhouette 0.1404). Cluster summaries are used as retrieval queries, separately from classifier predictions. The audited retrieval implementation retains MiniLM and cosine ranking, adds section-aware chunking, source spans, stable passage IDs and integrity checks. Its secondary-text corpus is distinct from the three guidelines in the original report. Current generation and integration checks use offline fixtures; the active notebook does not call Gemini.
+K-Medoids selected eight clusters from K=4–10 (sampled silhouette 0.1440; full-cohort silhouette 0.1404). Cluster summaries are used as retrieval queries, separately from classifier predictions. The audited retrieval implementation retains MiniLM and cosine ranking, adds section-aware chunking, source spans, stable passage IDs and integrity checks. The active retrieval and mock-generation workflow is reproducible offline using a separate secondary-text corpus.
 
 See [audited results](docs/o12-final-audit.md), [clustering details](docs/research-history.md#v11-behavioral-clustering), and [retrieval implementation](docs/o07-rag-retrieval.md).
 
 ## 3. V2 — Evidence-retrieval research prototype
 
-A separate prototype explores structured behavioral profiles, matched query representations and evidence applicability. It includes a 20-field typed profile, explicit missing/conflicting states, a source registry, four matched retrieval arms and a gate that reuses the structured arm's rankings. The evaluation framework defines nDCG@5, recall, precision, MRR and abstention metrics. Ten authored development cases exercise the pipeline using nonsemantic hash-vector fixtures; real semantic and clinical quality have not been evaluated.
+A separate prototype explores structured behavioral profiles, matched query representations and evidence applicability. It includes a 20-field typed profile, explicit missing/conflicting states, a source registry, four matched retrieval arms and a gate that reuses the structured arm's rankings. The evaluation framework defines nDCG@5, recall, precision, MRR and abstention metrics. Ten authored development cases exercise the pipeline using deterministic structural fixtures.
 
 [Protocol](docs/v2/protocol.md) · [Implementation and verification](docs/v2/p07-finalization.md) · [Source registry](v2/evidence/source_registry.json)
 
@@ -102,7 +102,7 @@ python -m scripts.integration --output-dir artifacts/runs/integration-01
 python -m scripts.notebook_smoke --run-id notebooks-01
 ```
 
-[Verified engineering run](https://github.com/goneyak/obesity-behavioral-modeling/actions/runs/48917375393): 73 tests passed, four audited notebooks executed in offline mode, and V2 structural checks completed. These commands reproduce the later audited implementation, not the 2025 report's live generation experiment. V2 commands are in the [technical index](docs/README.md).
+[Verified engineering run](https://github.com/goneyak/obesity-behavioral-modeling/actions/runs/48917375393): 73 tests passed, four audited notebooks executed in offline mode, and V2 structural checks completed. The commands run V1.1 and its offline integration path. V2 commands are in the [technical index](docs/README.md).
 
 | Path | Contents |
 | --- | --- |
@@ -114,6 +114,6 @@ python -m scripts.notebook_smoke --run-id notebooks-01
 
 ## Scope and limitations
 
-The dataset is cross-sectional and predominantly synthetic, and exact predictor-group isolation cannot identify unknown synthetic-parent dependencies. Clusters have weak separation; BERTScore is a similarity metric rather than evidence of clinical accuracy or treatment effectiveness. No external clinical validation or calibrated prospective risk estimation has been established. Research and education only.
+The predominantly synthetic, cross-sectional dataset limits generalization; exact group isolation does not resolve synthetic-parent dependence. Cluster separation is weak, and BERTScore measures similarity rather than clinical accuracy. V1.1 evaluates recorded labels and uses mock generation; V2 verifies structural behavior rather than semantic or clinical performance. This is research software for education, not individual clinical care.
 
 The [original report](doc/project_report.pdf), [pre-audit GitHub archive](https://github.com/goneyak/obesity-behavioral-modeling/tree/archive/pre-audit-2026-12-08) and [audited V1.1 archive](https://github.com/goneyak/obesity-behavioral-modeling/tree/archive/v1.1-audited-2026-12-08) are preserved.
