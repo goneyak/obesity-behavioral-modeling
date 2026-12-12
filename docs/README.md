@@ -9,10 +9,9 @@ The original coursework and audited baseline are preserved. This index collects 
 - [Audit scope](audit-scope.md) and [complete V1.1 audit index and results](o12-final-audit.md)
 - [V2 finalization record](v2/p07-finalization.md) and [experiment protocol](v2/protocol.md)
 
-## Current review and sensitivity analysis
+## Dataset and terminology
 
 - [Dataset definitions and terminology](dataset-definitions.md) — authoritative variable meanings and classification scope, with the original report preserved.
-- [Transport-mode encoding experiment](transport-encoding.md) — paired classification-only comparison, separate from the frozen V1.1 implementation.
 
 ## V2 research question
 

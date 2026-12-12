@@ -34,4 +34,4 @@ The current classifier estimates membership in the recorded binary label (Obesit
 
 BMI exclusion in the classification task is a research design choice to avoid reconstructing a BMI-related target. The descriptive clustering task is distinct: V1.1 groups lifestyle features, while the 2025 report used clinical and lifestyle features including BMI. Neither historical record is rewritten.
 
-See [paired transport-encoding sensitivity experiment](transport-encoding.md) for a separately evaluated classification-only change. The V1.1 archive, its blob inventory, original PDF, source data and active model remain unchanged.
+MTRANS is nominal; the current baseline retains its historical integer encoding, which imposes an artificial numeric ordering. One-hot encoding and alternative mixed-data distances are possible methodological alternatives, not changes to the present research. The V1.1 archive, its blob inventory, original PDF, source data and active model remain unchanged.

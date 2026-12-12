@@ -58,8 +58,6 @@ E01 is a historical, leakage-prone reference, not a valid performance estimate. 
 
 Evidence: [complete audit and results](docs/o12-final-audit.md), [evaluation design](docs/o06-ml-evaluation.md), [ML evaluation CI](https://github.com/goneyak/rag-llm-obesity/actions/runs/48071373314), [independent engineering rerun](https://github.com/goneyak/rag-llm-obesity/actions/runs/48075042561).
 
-A separate [paired sensitivity experiment](docs/transport-encoding.md) compares ordinal and one-hot transport encoding using the same V1.1 holdout and CV folds. The default model remains unchanged.
-
 ## Exploratory clustering
 
 K-Medoids selected eight clusters. The full-cohort silhouette score was **0.1404**, indicating weak separation. The clusters are useful for exploratory description, but are not validated clinical phenotypes or treatment groups. See the [clustering analysis](docs/o04-clustering.md).
