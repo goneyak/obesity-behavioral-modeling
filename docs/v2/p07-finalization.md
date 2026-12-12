@@ -1,6 +1,6 @@
 # P7 — V2 engineering prototype finalization
 
-Status: engineering prototype implementation complete pending final CI/merge; independent empirical validation is not complete. This milestone does not establish clinical validity, a meaningful semantic retrieval score, or publication-level novelty.
+Status: engineering prototype implementation complete and merged; independent empirical validation is not complete. The subsequent [engineering CI run 48917375393](https://github.com/goneyak/obesity-behavioral-modeling/actions/runs/48917375393) passed 73 tests and reproduced the structural checks. This milestone does not establish clinical validity, a meaningful semantic retrieval score, or publication-level novelty.
 
 ## Version and change boundary
 
@@ -21,7 +21,7 @@ Status: engineering prototype implementation complete pending final CI/merge; in
 
 ## Verified execution evidence
 
-[P6 engineering CI run 48194997474](https://github.com/goneyak/rag-llm-obesity/actions/runs/48194997474), head d76cd17459bca91a5c47b3f867ef28745cb0693f. Logs confirm 70 tests, four notebook executions, actual V1.1 integration, P04/P05/P06 CLI execution. P7 adds three documentation/preservation tests; count will be verified by CI.
+[P6 engineering CI run 48194997474](https://github.com/goneyak/rag-llm-obesity/actions/runs/48194997474), head d76cd17459bca91a5c47b3f867ef28745cb0693f. Logs confirm 70 tests, four notebook executions, actual V1.1 integration, P04/P05/P06 CLI execution. P7 added three documentation/preservation tests; the subsequent main CI linked above confirms 73 passing tests.
 
 - 10 authored development cases, 98 structural passages, A/C/E ten retrievals each, B five retrieved and five excluded. 35 retrievals total.
 - D abstains for all ten cases, blocks 50 passage occurrences; C internal placeholders for ten cases. Nonexclusive profile reason counts: minor 1, unknown age 1, malformed/conflicting 2, unapproved source 10. These are policy mechanics, not safety or coverage measurements.
@@ -57,4 +57,4 @@ R1–R5 are a proposed validation sequence, not additional completed engineering
 
 ## Reproduce
 
-Use the [root README](../../README.md) commands. Existing baseline remains reproducible; V2 runs fail closed on current unapproved source. CI verifies code, documentation links and baseline preservation. Freeze the prototype only after the final PR passes.
+Use the [root README](../../README.md) commands. Existing baseline remains reproducible; V2 runs fail closed on current unapproved source. CI verifies code, documentation links and baseline preservation. The prototype is preserved at the completed engineering milestone; no additional empirical study is included in the current review.
