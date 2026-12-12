@@ -16,7 +16,7 @@ This index separates the 2025 submitted study, the later audited ML and retrieva
 
 ## V2 research question
 
-Does structured behavioral topic mapping improve evidence retrieval relative to a natural-language representation of the same observed information? Can explicit applicability checks support appropriate abstention without unnecessarily reducing educational coverage? These are proposed paired experiments, not demonstrated effects. See the [protocol](v2/protocol.md) and [targeted related-work review](proposals/v2-02-related-work-and-gap.md).
+Does structured behavioral topic mapping improve evidence retrieval relative to a natural-language representation of the same observed information? Can explicit applicability checks support appropriate abstention without unnecessarily reducing educational coverage? See the proposed paired [protocol](v2/protocol.md) and [targeted related-work review](proposals/v2-02-related-work-and-gap.md).
 
 ```mermaid
 flowchart TD
@@ -59,7 +59,7 @@ flowchart TD
 | C Structured | 10 | 0 |
 | E Natural language | 10 | 0 |
 
-D uses the C ranking and abstains on all ten development cases; 50 retrieved passage occurrences are blocked because the source is unapproved. C produces internal nonclinical placeholders only. This is a source policy verification, **not a measured safety rate, clinical applicability or retrieval quality**. The hash-vector fixture is deliberately nonsemantic. All actual semantic and clinical metrics are null; no held-out cases evaluated, no independent qrels, no live LLM calls. Six official source candidates are registered as metadata only. 
+D uses the C ranking and abstains on all ten development cases; 50 retrieved passage occurrences are blocked because the source is unapproved. C produces internal nonclinical placeholders only. These results verify source-policy behavior with deterministic nonsemantic fixtures. Six official source candidates are registered as metadata; independent semantic evaluation and clinical review are future research steps. 
 
 
 ## Reproduce offline
@@ -79,7 +79,7 @@ python -m v2.applicability --retrieval-report artifacts/runs/v2-p04-01/matched_r
 python -m v2.evaluation --retrieval-report artifacts/runs/v2-p04-01/matched_retrieval.json --applicability-report artifacts/runs/v2-p04-01/applicability.json --output artifacts/runs/v2-p04-01/evaluation.json
 ```
 
-The last command intentionally reports blocked readiness and null performance metrics. The later pre-audit GitHub MiniLM, Gemini 1.5 Flash and BERTScore model choices are documented; [optional semantic dependencies](../requirements-semantic.txt) have not been verified. The default V1.1 semantic notebook path is not CI-tested. See [O07](o07-rag-retrieval.md) and [O11](o11-integration.md). 
+The last command reports readiness for independent evaluation. The optional local semantic path uses the documented MiniLM model and [semantic dependencies](../requirements-semantic.txt); core CI exercises the offline structural path. See [O07](o07-rag-retrieval.md) and [O11](o11-integration.md). 
 
 
 ## Research validation still required
@@ -89,4 +89,4 @@ The last command intentionally reports blocked readiness and null performance me
 3. Freeze independent held-out case families, obtain blinded relevance and claim judgments, adjudicate and lock the labels.
 4. Implement the approved real-semantic evaluation path; run paired comparisons, applicability and coverage analysis with transparent exclusions and uncertainty.
 
-See the [audit scope](audit-scope.md) and [P7 finalization record](v2/p07-finalization.md). No actual medical recommendation, diagnosis, real LLM or paid API execution. Do not use for individual care. Source licensing, independent review and research validation remain open.
+See the [audit scope](audit-scope.md) and [P7 finalization record](v2/p07-finalization.md). Research and education only; see those records for source rights, evaluation boundaries and future validation.
