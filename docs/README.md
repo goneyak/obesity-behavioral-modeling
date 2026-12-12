@@ -1,11 +1,12 @@
 # Technical documentation
 
-The original coursework and audited baseline are preserved. This index collects the detailed engineering record, including the separate evidence-retrieval prototype.
+This index separates the 2025 submitted study, the later audited ML and retrieval implementation, and the V2 evidence-retrieval prototype. Start with the [research history and results](research-history.md) for a version-specific account.
 
 ## Research history
 
-- [Original archive](https://github.com/goneyak/rag-llm-obesity/tree/archive/pre-audit-2026-12-08)
-- [V1.1 audited archive](https://github.com/goneyak/rag-llm-obesity/tree/archive/v1.1-audited-2026-12-08)
+- [2025 submitted report](../doc/project_report.pdf) and [research history and results](research-history.md)
+- [Pre-audit GitHub archive](https://github.com/goneyak/obesity-behavioral-modeling/tree/archive/pre-audit-2026-12-08)
+- [V1.1 audited archive](https://github.com/goneyak/obesity-behavioral-modeling/tree/archive/v1.1-audited-2026-12-08)
 - [Audit scope](audit-scope.md) and [complete V1.1 audit index and results](o12-final-audit.md)
 - [V2 finalization record](v2/p07-finalization.md) and [experiment protocol](v2/protocol.md)
 
@@ -49,7 +50,7 @@ flowchart TD
 
 ### Observed V2 execution
 
-[Engineering CI run 48194997474](https://github.com/goneyak/rag-llm-obesity/actions/runs/48194997474), commit `d76cd17459bca91a5c47b3f867ef28745cb0693f`: 70 regression tests passed, four V1.1 notebooks executed, ten authored development profiles processed; 98 passages from the existing historical text.
+[Engineering CI run 48917375393](https://github.com/goneyak/obesity-behavioral-modeling/actions/runs/48917375393), commit `ea834fe5e9fc5430a6c782ee750080a830e7277c`: 73 regression tests passed, four V1.1 notebooks executed, ten authored development profiles processed; 98 passages from the existing historical text.
 
 | Arm | Structural retrieval runs | Excluded |
 | --- | ---: | ---: |
@@ -78,7 +79,7 @@ python -m v2.applicability --retrieval-report artifacts/runs/v2-p04-01/matched_r
 python -m v2.evaluation --retrieval-report artifacts/runs/v2-p04-01/matched_retrieval.json --applicability-report artifacts/runs/v2-p04-01/applicability.json --output artifacts/runs/v2-p04-01/evaluation.json
 ```
 
-The last command intentionally reports blocked readiness and null performance metrics. Original MiniLM, Gemini 1.5 Flash and BERTScore model choices are preserved; [optional semantic dependencies](../requirements-semantic.txt) have not been verified. The default V1.1 semantic notebook path is not CI-tested. See [O07](o07-rag-retrieval.md) and [O11](o11-integration.md). 
+The last command intentionally reports blocked readiness and null performance metrics. The later pre-audit GitHub MiniLM, Gemini 1.5 Flash and BERTScore model choices are documented; [optional semantic dependencies](../requirements-semantic.txt) have not been verified. The default V1.1 semantic notebook path is not CI-tested. See [O07](o07-rag-retrieval.md) and [O11](o11-integration.md). 
 
 
 ## Research validation still required
