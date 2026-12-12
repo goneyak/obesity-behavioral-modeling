@@ -48,7 +48,7 @@ The original PDF is preserved. See [dataset definitions](dataset-definitions.md)
 
 ## Later GitHub implementation and V1.1
 
-| Component | 2025 report | Pre-audit GitHub implementation | Audited V1.1 |
+| Component | 2025 report | Original GitHub implementation | Audited V1.1 |
 | --- | --- | --- | --- |
 | Classification | Binary Logistic Regression with BMI-related inputs described | 14 predictors excluding height/weight/BMI | Same predictors and model, corrected split/scaling |
 | Clustering | 13 features, BMI included, K=2–20 | 14 predictors, K=4–10 | Same feature geometry, convergence and identity checks |
@@ -57,7 +57,7 @@ The original PDF is preserved. See [dataset definitions](dataset-definitions.md)
 | Generation | Gemini 1.5 Pro | Gemini 1.5 Flash code | Offline mock generation |
 | BERTScore | Individual versus cluster response | Generated response versus top retrieved passage | Evaluation contract and eligibility checks |
 
-The [pre-audit archive](https://github.com/goneyak/obesity-behavioral-modeling/tree/archive/pre-audit-2026-12-08) is a later implementation, not an exact executable snapshot of the submitted study. The [V1.1 archive](https://github.com/goneyak/obesity-behavioral-modeling/tree/archive/v1.1-audited-2026-12-08) preserves the audited implementation.
+The [original archive](https://github.com/goneyak/obesity-behavioral-modeling/tree/archive/pre-audit-2026-12-08) is a later implementation, not an exact executable snapshot of the submitted study. The [V1.1 archive](https://github.com/goneyak/obesity-behavioral-modeling/tree/archive/v1.1-audited-2026-12-08) preserves the audited implementation.
 
 ### V1.1 classification
 

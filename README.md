@@ -57,7 +57,7 @@ V1.1 models recorded obesity status and lifestyle patterns using 14 demographic 
 
 ### Classification
 
-| Metric | Pre-audit split (E01) | Fold-local scaling (E02) | Group-isolated (E03) | Majority baseline (E04) |
+| Metric | Original split (E01) | Fold-local scaling (E02) | Group-isolated (E03) | Majority baseline (E04) |
 | --- | ---: | ---: | ---: | ---: |
 | Test records | 423 | 423 | 411 | 411 |
 | Accuracy | 0.7305 | 0.7305 | 0.7932 | 0.5377 |
@@ -83,7 +83,7 @@ A separate prototype explores structured behavioral profiles, matched query repr
 
 ## Data
 
-The [UCI Obesity Dataset](https://doi.org/10.24432/C5H31Z) contains 2,111 records, 16 input attributes and a recorded obesity-level label, ages 14–61, from Mexico, Peru and Colombia. Approximately 77% of records were generated synthetically according to the source documentation. The tracked [CSV](data/obesity.csv) is unchanged from the pre-audit GitHub archive. See [dataset definitions](docs/dataset-definitions.md).
+The [UCI Obesity Dataset](https://doi.org/10.24432/C5H31Z) contains 2,111 records, 16 input attributes and a recorded obesity-level label, ages 14–61, from Mexico, Peru and Colombia. Approximately 77% of records were generated synthetically according to the source documentation. The tracked [CSV](data/obesity.csv) is unchanged from the original GitHub archive. See [dataset definitions](docs/dataset-definitions.md).
 
 Attribution: Fabio Mendoza Palechor and Alexis De la Hoz Manotas (2019), *Estimation of Obesity Levels Based On Eating Habits and Physical Condition*, UCI Machine Learning Repository, DOI 10.24432/C5H31Z, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source data paper](https://doi.org/10.1016/j.dib.2019.104344). The dataset license does not cover the separate historical guideline text or repository code.
 
@@ -116,4 +116,4 @@ python -m scripts.notebook_smoke --run-id notebooks-01
 
 The predominantly synthetic, cross-sectional dataset limits generalization; exact group isolation does not resolve synthetic-parent dependence. Cluster separation is weak, and BERTScore measures similarity rather than clinical accuracy. V1.1 evaluates recorded labels and uses mock generation; V2 verifies structural behavior rather than semantic or clinical performance. This is research software for education, not individual clinical care.
 
-The [original report](doc/project_report.pdf), [pre-audit GitHub archive](https://github.com/goneyak/obesity-behavioral-modeling/tree/archive/pre-audit-2026-12-08) and [audited V1.1 archive](https://github.com/goneyak/obesity-behavioral-modeling/tree/archive/v1.1-audited-2026-12-08) are preserved.
+The [original report](doc/project_report.pdf), [original GitHub archive](https://github.com/goneyak/obesity-behavioral-modeling/tree/archive/pre-audit-2026-12-08) and [audited V1.1 archive](https://github.com/goneyak/obesity-behavioral-modeling/tree/archive/v1.1-audited-2026-12-08) are preserved.

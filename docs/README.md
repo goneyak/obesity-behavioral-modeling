@@ -5,7 +5,7 @@ This index separates the 2025 submitted study, the later audited ML and retrieva
 ## Research history
 
 - [2025 submitted report](../doc/project_report.pdf) and [research history and results](research-history.md)
-- [Pre-audit GitHub archive](https://github.com/goneyak/obesity-behavioral-modeling/tree/archive/pre-audit-2026-12-08)
+- [Original GitHub archive](https://github.com/goneyak/obesity-behavioral-modeling/tree/archive/pre-audit-2026-12-08)
 - [V1.1 audited archive](https://github.com/goneyak/obesity-behavioral-modeling/tree/archive/v1.1-audited-2026-12-08)
 - [Audit scope](audit-scope.md) and [complete V1.1 audit index and results](o12-final-audit.md)
 - [V2 finalization record](v2/p07-finalization.md) and [experiment protocol](v2/protocol.md)

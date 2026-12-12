@@ -1,6 +1,6 @@
 # Dataset definitions and classification terminology
 
-The [2025 submitted report](../doc/project_report.pdf) is preserved as an academic record. The pre-audit GitHub implementation and V1.1 are later revisions. Use the definitions here for the current implementation.
+The [2025 submitted report](../doc/project_report.pdf) is preserved as an academic record. The original GitHub implementation and V1.1 are later revisions. Use the definitions here for the current implementation.
 
 ## Variable definitions
 
