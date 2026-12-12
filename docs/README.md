@@ -9,6 +9,11 @@ The original coursework and audited baseline are preserved. This index collects 
 - [Audit scope](audit-scope.md) and [complete V1.1 audit index and results](o12-final-audit.md)
 - [V2 finalization record](v2/p07-finalization.md) and [experiment protocol](v2/protocol.md)
 
+## Current review and sensitivity analysis
+
+- [Dataset definitions and terminology](dataset-definitions.md) — authoritative variable meanings and classification scope, with the original report preserved.
+- [Transport-mode encoding experiment](transport-encoding.md) — paired classification-only comparison, separate from the frozen V1.1 implementation.
+
 ## V2 research question
 
 Does structured behavioral topic mapping improve evidence retrieval relative to a natural-language representation of the same observed information? Can explicit applicability checks support appropriate abstention without unnecessarily reducing educational coverage? These are proposed paired experiments, not demonstrated effects. See the [protocol](v2/protocol.md) and [targeted related-work review](proposals/v2-02-related-work-and-gap.md).
