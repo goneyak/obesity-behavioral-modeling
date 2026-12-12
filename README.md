@@ -19,7 +19,7 @@ The study combines two complementary analyses:
 - **Classification:** logistic regression on 14 predictors, excluding height and weight to avoid directly encoding the measurements used to construct obesity labels.
 - **Clustering:** K-Medoids to explore patterns in the cohort without using obesity labels as clustering features.
 
-The audit retains the original models and target definition. Its main contribution is a more defensible evaluation protocol.
+The audit retains the pre-audit GitHub models and binary target definition. Its main contribution is a more defensible evaluation protocol; the [2025 submitted report](doc/project_report.pdf) describes an earlier clinical and behavioral design.
 
 ```mermaid
 flowchart LR
@@ -36,7 +36,7 @@ flowchart LR
 
 The [UCI Obesity Dataset](https://doi.org/10.24432/C5H31Z) contains 2,111 records, 16 input attributes and a recorded obesity-level label, with ages spanning 14–61 in Mexico, Peru and Colombia. Approximately 77% of records were generated synthetically according to the source documentation; individual synthetic provenance is unavailable.
 
-The repository preserves the original [CSV](data/obesity.csv). The classifier uses 14 predictors and combines the three obesity categories into a binary target; it does not estimate future disease risk.
+The repository preserves the original [CSV](data/obesity.csv). The classifier uses 14 predictors and combines the three obesity categories into a binary target; it classifies recorded status. SCC denotes calorie consumption monitoring; MTRANS is a nominal transport category. See [dataset definitions](docs/dataset-definitions.md) for the feature dictionary and historical terminology correction.
 
 **Attribution:** Fabio Mendoza Palechor and Alexis De la Hoz Manotas (2019), *Estimation of Obesity Levels Based On Eating Habits and Physical Condition*, UCI Machine Learning Repository, [DOI: 10.24432/C5H31Z](https://doi.org/10.24432/C5H31Z). Dataset license: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The tracked CSV is unchanged from the original coursework archive; feature transformations occur during analysis. This license does not extend to the repository's separate historical guideline text or code. See the [source data paper](https://doi.org/10.1016/j.dib.2019.104344).
 
